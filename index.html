@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tienda en Línea</title>
+    <link rel="stylesheet" href="css/Style.css">
+</head>
+<body>
+
+    <header>
+        <h1>minimol</h1>
+        <nav>
+            <a href="#" id="mode-user">Modo Usuario</a>
+            <a href="#" id="mode-admin">Modo Admin</a>
+            <a href="#" id="mode-back" style="display:none;">Volver al inicio</a>
+        </nav>
+    </header>
+
+    <main>
+        <section id="mode-selection">
+            <h2>Selecciona un modo</h2>
+            <p>Elige si quieres entrar como usuario o como administrador para gestionar los productos.</p>
+        </section>
+
+        <section id="products-section" style="display:none;">
+            <h2>Nuestros Productos</h2>
+            <div id="product-list" class="product-grid"></div>
+            <br>
+            <h3>Carrito de Compras</h3>
+            <div id="cart-list"></div>
+            <p>Total: $<span id="cart-total">0.00</span></p>
+            <button id="checkout-btn">Pagar</button>
+        </section>
+
+        <section id="admin-section" style="display:none;">
+            <h2>Panel de Administración</h2>
+            <h3>Gestionar Productos</h3>
+            <form id="admin-form">
+                <input type="hidden" id="product-id">
+                <label for="product-name">Nombre:</label>
+                <input type="text" id="product-name" required>
+                <br>
+                <label for="product-price">Precio:</label>
+                <input type="number" id="product-price" step="0.01" required>
+                <br>
+                <label for="product-stock">Stock:</label>
+                <input type="number" id="product-stock" step="1" required>
+                <br>
+                <button type="submit" id="add-edit-btn">Agregar Producto</button>
+            </form>
+            <table id="admin-product-list">
+                <thead>
+                    <tr>
+                        <th>Imagen</th>
+                        <th>Nombre</th>
+                        <th>Precio</th>
+                        <th>Stock</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody></tbody>
+            </table>
+        </section>
+    </main>
+
+    <script src="js/script.js"></script>
+</body>
+</html>
